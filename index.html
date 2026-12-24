@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080D19">
+<title>VIROX APK STORE</title>
+
+<style>
+:root{
+ --bg:#080D19;
+ --panel:#101A2D;
+ --line:#223451;
+ --blue:#287BFF;
+ --cyan:#46C8FF;
+ --text:#F4F8FF;
+ --muted:#91A4C0;
+ --green:#35D69A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,rgba(40,123,255,.18),transparent 45%),var(--bg);
+ color:var(--text);
+ font-family:Arial, sans-serif;
+ min-height:100vh;
+}
+.wrap{width:min(100% - 28px,900px);margin:auto}
+.topbar{
+ height:68px;
+ border-bottom:1px solid rgba(70,200,255,.15);
+ background:rgba(8,13,25,.95);
+ display:flex;align-items:center;
+ position:sticky;top:0;z-index:10;
+}
+.header{display:flex;align-items:center;justify-content:space-between;width:100%}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1px}
+.logo{
+ width:40px;height:40px;border-radius:13px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ box-shadow:0 0 22px #287bff65;
+ font-size:22px;
+}
+.brand small{display:block;color:var(--cyan);font-size:9px;letter-spacing:3px;margin-top:3px}
+.online{
+ border:1px solid var(--line);padding:8px 11px;
+ border-radius:30px;font-size:10px;color:#B8D0ED;
+}
+.online i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:5px}
+.hero{text-align:center;padding:45px 0 25px}
+.eyebrow{color:var(--cyan);font-size:10px;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(29px,7vw,45px);margin:14px 0 10px;font-weight:900;letter-spacing:-1px}
+h1 span{
+ background:linear-gradient(90deg,#fff,var(--cyan),var(--blue));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.7;max-width:500px;margin:auto}
+.search{position:relative;max-width:500px;margin:24px auto 0}
+.search input{
+ width:100%;height:48px;padding:0 16px;
+ border:1px solid var(--line);border-radius:13px;
+ background:var(--panel);color:white;outline:none;font-size:14px;
+}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #287bff20}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 14px}
+.section-head h2{font-size:15px;letter-spacing:1px;margin:0}
+.count{font-size:10px;color:var(--cyan);border:1px solid var(--line);padding:7px 10px;border-radius:20px}
+.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding-bottom:35px}
+.app-card{
+ background:linear-gradient(145deg,#13213a,#0d1729);
+ border:1px solid var(--line);border-radius:19px;
+ padding:17px;position:relative;overflow:hidden;
+ box-shadow:0 15px 35px #0005;
+ transition:.2s;
+}
+.app-card:hover{border-color:#3675ba;transform:translateY(-2px)}
+.app-head{display:flex;align-items:center;gap:12px}
+.app-icon{
+ width:55px;height:55px;flex-shrink:0;
+ display:grid;place-items:center;
+ border-radius:16px;
+ background:linear-gradient(145deg,#19385e,#0b1425);
+ border:1px solid #315078;
+ color:var(--cyan);font-size:22px;font-weight:900;
+ overflow:hidden;
+}
+.app-icon img{width:100%;height:100%;object-fit:cover}
+.app-name{font-size:15px;font-weight:900;overflow-wrap:anywhere}
+.version{font-size:11px;color:var(--muted);margin-top:6px}
+.available{
+ display:inline-block;color:var(--green);
+ font-size:9px;font-weight:bold;letter-spacing:1px;
+ margin-top:15px;
+}
+.available:before{content:"●";margin-right:6px}
+.actions{display:grid;gap:9px;margin-top:14px}
+.btn{
+ min-height:44px;display:flex;align-items:center;justify-content:center;
+ border-radius:12px;text-decoration:none;font-size:12px;
+ font-weight:900;letter-spacing:.5px;transition:.15s;
+}
+.btn:active{transform:scale(.97)}
+.download{
+ color:white;background:linear-gradient(100deg,#287BFF,#219DEB);
+ border:1px solid #62b5ff66;
+ box-shadow:0 7px 20px #287bff35;
+}
+.tutorial{
+ color:#BBD8F8;background:#0B1526;
+ border:1px solid #2B4568;
+}
+.disabled{opacity:.4;pointer-events:none}
+.state{
+ grid-column:1/-1;text-align:center;padding:35px 18px;
+ border:1px dashed #2B4568;border-radius:16px;
+ background:#101a2d88;color:var(--muted);
+ font-size:13px;line-height:1.7;
+}
+.spinner{
+ width:23px;height:23px;border:2px solid #29466c;
+ border-top-color:var(--cyan);border-radius:50%;
+ animation:spin .8s linear infinite;margin:0 auto 12px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.footer{
+ border-top:1px solid #223451;
+ text-align:center;padding:24px 10px 30px;
+ color:#7187a6;font-size:11px;line-height:1.8;
+}
+.footer strong{color:#B9D8F7;letter-spacing:2px}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 24px)}
+ .hero{padding-top:38px}
+ .app-grid{grid-template-columns:1fr;gap:12px}
+ .app-card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="wrap header">
+  <div class="brand">
+   <div class="logo">V</div>
+   <div>VIROX<small>APK STORE</small></div>
+  </div>
+  <div class="online"><i></i> STORE ONLINE</div>
+ </div>
+</header>
+
+<main class="wrap">
+
+ <section class="hero">
+  <div class="eyebrow">OFFICIAL DOWNLOAD CENTER</div>
+  <h1>WELCOME TO <span>VIROX STORE</span></h1>
+  <p class="subtitle">
+   Discover your favourite apps. Download directly and
+   follow easy tutorials to get started.
+  </p>
+
+  <div class="search">
+   <input id="searchInput" type="search" placeholder="Search apps...">
+  </div>
+ </section>
+
+ <div class="section-head">
+  <h2>AVAILABLE APPS</h2>
+  <span class="count" id="appCount">LOADING...</span>
+ </div>
+
+ <section class="app-grid" id="appGrid">
+  <div class="state">
+   <div class="spinner"></div>
+   Connecting to VIROX Store...
+  </div>
+ </section>
+
+</main>
+
+<footer class="footer">
+ <strong>VIROX APK STORE</strong><br>
+ Premium Access · Direct Downloads<br>
+ © 2026 VIROX. All Rights Reserved.
+</footer>
+
+<script>
+"use strict";
+
+/* VIROX APK STORE BACKEND */
+const API_BASE =
+"https://virox-apk-api.ayashsirimusic09.workers.dev";
+
+const grid = document.getElementById("appGrid");
+const count = document.getElementById("appCount");
+const searchInput = document.getElementById("searchInput");
+
+let apps = [];
+
+/* SAFE HTML */
+function esc(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+/* ALLOW HTTPS URLS ONLY */
+function safeURL(value){
+ try{
+  const url = new URL(value);
+  return url.protocol === "https:" ? url.href : "";
+ }catch{
+  return "";
+ }
+}
+
+/* APP CARD */
+function createAppCard(app){
+
+ const name = esc(app.app_name || "VIROX App");
+ const version = esc(app.version || "Latest");
+ const download = safeURL(app.download_url);
+ const tutorial = safeURL(app.video_url);
+ const initial = esc((app.app_name || "V").trim().charAt(0).toUpperCase());
+
+ return `
+ <article class="app-card">
+
+  <div class="app-head">
+   <div class="app-icon">${initial}</div>
+
+   <div style="min-width:0">
+    <div class="app-name">${name}</div>
+    <div class="version">Version: ${version}</div>
+   </div>
+  </div>
+
+  <div class="available">AVAILABLE NOW</div>
+
+  <div class="actions">
+
+   ${
+    download
+    ? `<a class="btn download"
+        href="${esc(download)}"
+        target="_blank"
+        rel="noopener noreferrer">
+        ↓ DOWNLOAD APK
+       </a>`
+    : `<span class="btn download disabled">DOWNLOAD UNAVAILABLE</span>`
+   }
+
+   ${
+    tutorial
+    ? `<a class="btn tutorial"
+        href="${esc(tutorial)}"
+        target="_blank"
+        rel="noopener noreferrer">
+        ▶ HOW TO USE
+       </a>`
+    : `<span class="btn tutorial disabled">HOW TO USE · COMING SOON</span>`
+   }
+
+  </div>
+ </article>
+ `;
+}
+
+/* DISPLAY APPS */
+function renderApps(){
+
+ const search = searchInput.value.trim().toLowerCase();
+
+ const filtered = apps.filter(app =>
+  String(app.app_name || "").toLowerCase().includes(search)
+ );
+
+ count.textContent = filtered.length + " APPS";
+
+ if(filtered.length === 0){
+  grid.innerHTML = `
+   <div class="state">
+    ${
+     apps.length
+     ? "No apps found for your search."
+     : "No apps are published right now. Please check back soon."
+    }
+   </div>
+  `;
+  return;
+ }
+
+ grid.innerHTML = filtered.map(createAppCard).join("");
+}
+
+/* LOAD PUBLISHED APPS FROM WORKER */
+async function loadApps(){
+
+ try{
+
+  const response = await fetch(API_BASE + "/apps",{
+   method:"GET",
+   headers:{Accept:"application/json"},
+   cache:"no-store"
+  });
+
+  if(!response.ok){
+   throw new Error("Server error: " + response.status);
+  }
+
+  const data = await response.json();
+
+  if(data.success === false){
+   throw new Error(data.message || "Unable to load apps");
+  }
+
+  const list = Array.isArray(data.apps)
+   ? data.apps
+   : Array.isArray(data) ? data : [];
+
+  apps = list.filter(app =>
+   Number(app.is_published ?? 1) === 1 ||
+   app.is_published === true
+  );
+
+  renderApps();
+
+ }catch(error){
+
+  console.error("VIROX Store Error:",error);
+
+  count.textContent = "OFFLINE";
+
+  grid.innerHTML = `
+   <div class="state">
+    Unable to connect to VIROX Store.<br>
+    Please check your internet connection and refresh the page.
+   </div>
+  `;
+ }
+}
+
+/* SEARCH */
+searchInput.addEventListener("input",renderApps);
+
+/* START */
+loadApps();
+</script>
+
+</body>
+</html>
