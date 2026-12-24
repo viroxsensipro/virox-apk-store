@@ -252,9 +252,10 @@ h1 span{
     VERIFY & DOWNLOAD
    </button>
 
+   <!-- GET KEY OPENS IN THE SAME WEBVIEW -->
    <a class="get-key-btn"
     href="https://viroxsensipro.github.io/virox-continue-to-step/"
-    target="_blank" rel="noopener noreferrer">
+    target="_self">
     🔑 GET KEY
    </a>
 
@@ -282,7 +283,6 @@ const grid = document.getElementById("appGrid");
 const count = document.getElementById("appCount");
 const searchInput = document.getElementById("searchInput");
 const timerDisplay = document.getElementById("sessionTimer");
-
 const keyModal = document.getElementById("keyModal");
 const keyForm = document.getElementById("keyForm");
 const keyInput = document.getElementById("keyInput");
@@ -434,6 +434,7 @@ function createAppCard(app){
     ? `<button class="btn download" type="button" data-download="${esc(download)}">↓ DOWNLOAD APK</button>`
     : `<span class="btn download disabled">DOWNLOAD UNAVAILABLE</span>`
    }
+
    ${tutorial
     ? `<a class="btn tutorial" href="${esc(tutorial)}" target="_blank" rel="noopener noreferrer">▶ HOW TO USE</a>`
     : `<span class="btn tutorial disabled">HOW TO USE · COMING SOON</span>`
