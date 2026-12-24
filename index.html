@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#080D19">
+
 <title>VIROX APK STORE</title>
 
 <style>
@@ -155,18 +156,27 @@ h1 span{
  background:linear-gradient(100deg,#287BFF,#219DEB);cursor:pointer
 }
 
-/* GET KEY BUTTON */
+/* GET KEY BUTTON - ADDED */
 .get-key-btn{
- width:100%;height:45px;margin-top:10px;
- display:flex;align-items:center;justify-content:center;
- border:1px solid #46C8FF66;border-radius:12px;
- color:#46C8FF;background:linear-gradient(100deg,#10294A,#102039);
- text-decoration:none;font-weight:900;font-size:12px;
- letter-spacing:1.2px;cursor:pointer;
- box-shadow:0 5px 18px #287bff20;transition:.15s
+ width:100%;
+ height:45px;
+ margin-top:10px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border:1px solid #46C8FF66;
+ border-radius:12px;
+ color:#46C8FF;
+ background:linear-gradient(100deg,#10294A,#102039);
+ text-decoration:none;
+ font-weight:900;
+ font-size:12px;
+ letter-spacing:1.2px;
+ cursor:pointer;
+ box-shadow:0 5px 18px #287bff20;
+ transition:.15s;
 }
 .get-key-btn:active{transform:scale(.97)}
-.get-key-btn span{margin-right:7px;font-size:15px}
 
 .cancel-btn{
  width:100%;height:42px;margin-top:9px;border:1px solid var(--line);
@@ -262,14 +272,14 @@ h1 span{
     VERIFY & DOWNLOAD
    </button>
 
-   <!-- GET KEY LINK -->
+   <!-- GET KEY BUTTON - ADDED -->
    <a
     class="get-key-btn"
     href="https://viroxsensipro.github.io/virox-continue-to-step/"
     target="_blank"
     rel="noopener noreferrer"
    >
-    <span>🔑</span> GET KEY
+    🔑 GET KEY
    </a>
 
    <button class="cancel-btn" id="cancelBtn" type="button">
@@ -329,7 +339,7 @@ function safeURL(value){
 
 function isSessionActive(){
  return Boolean(sessionToken && expiresAt &&
-  Date.now() < expiresAt * 1000 && !sessionExpired);
+ Date.now() < expiresAt * 1000 && !sessionExpired);
 }
 
 function redirectToLogin(){
@@ -482,8 +492,9 @@ function renderApps(){
 
  if(filtered.length === 0){
   grid.innerHTML = `<div class="state">${
-   apps.length ? "No apps found for your search." :
-   "No apps are published right now. Please check back soon."
+   apps.length
+    ? "No apps found for your search."
+    : "No apps are published right now. Please check back soon."
   }</div>`;
   return;
  }
