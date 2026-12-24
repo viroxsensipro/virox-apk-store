@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#080D19">
-
 <title>VIROX APK STORE</title>
 
 <style>
@@ -155,29 +154,16 @@ h1 span{
  color:white;font-weight:900;font-size:12px;letter-spacing:1px;
  background:linear-gradient(100deg,#287BFF,#219DEB);cursor:pointer
 }
-
-/* GET KEY BUTTON - ADDED */
 .get-key-btn{
- width:100%;
- height:45px;
- margin-top:10px;
- display:flex;
- align-items:center;
- justify-content:center;
- border:1px solid #46C8FF66;
- border-radius:12px;
- color:#46C8FF;
- background:linear-gradient(100deg,#10294A,#102039);
- text-decoration:none;
- font-weight:900;
- font-size:12px;
- letter-spacing:1.2px;
- cursor:pointer;
- box-shadow:0 5px 18px #287bff20;
- transition:.15s;
+ width:100%;height:45px;margin-top:10px;
+ display:flex;align-items:center;justify-content:center;
+ border:1px solid #46C8FF66;border-radius:12px;
+ color:#46C8FF;background:linear-gradient(100deg,#10294A,#102039);
+ text-decoration:none;font-weight:900;font-size:12px;
+ letter-spacing:1.2px;cursor:pointer;
+ box-shadow:0 5px 18px #287bff20;transition:.15s
 }
 .get-key-btn:active{transform:scale(.97)}
-
 .cancel-btn{
  width:100%;height:42px;margin-top:9px;border:1px solid var(--line);
  border-radius:12px;color:#BBD8F8;background:#0B1526;
@@ -210,7 +196,7 @@ h1 span{
   </div>
   <div class="online">
    <i></i> STORE ONLINE
-   <span id="sessionTimer" style="margin-left:8px;color:#46C8FF;font-weight:900">05:00</span>
+   <span id="sessionTimer" style="margin-left:8px;color:#46C8FF;font-weight:900">ONLINE</span>
   </div>
  </div>
 </header>
@@ -258,27 +244,17 @@ h1 span{
   </div>
 
   <form id="keyForm">
-   <input
-    class="key-input"
-    id="keyInput"
-    type="text"
-    placeholder="ENTER YOUR VIROX KEY"
-    autocomplete="off"
-    autocapitalize="characters"
-    required
-   >
+   <input class="key-input" id="keyInput" type="text"
+    placeholder="ENTER YOUR VIROX KEY" autocomplete="off"
+    autocapitalize="characters" required>
 
    <button class="verify-btn" id="verifyBtn" type="submit">
     VERIFY & DOWNLOAD
    </button>
 
-   <!-- GET KEY BUTTON - ADDED -->
-   <a
-    class="get-key-btn"
+   <a class="get-key-btn"
     href="https://viroxsensipro.github.io/virox-continue-to-step/"
-    target="_blank"
-    rel="noopener noreferrer"
-   >
+    target="_blank" rel="noopener noreferrer">
     🔑 GET KEY
    </a>
 
@@ -337,9 +313,9 @@ function safeURL(value){
  }
 }
 
+/* TIMER DISABLED */
 function isSessionActive(){
- return Boolean(sessionToken && expiresAt &&
- Date.now() < expiresAt * 1000 && !sessionExpired);
+ return Boolean(sessionToken && !sessionExpired);
 }
 
 function redirectToLogin(){
@@ -351,19 +327,9 @@ function redirectToLogin(){
  window.location.replace(LOGIN_URL);
 }
 
+/* NO COUNTDOWN / NO TIMER REDIRECT */
 function updateTimer(){
- if(!isSessionActive()){
-  redirectToLogin();
-  return;
- }
-
- const remaining = Math.max(0,Math.ceil((expiresAt*1000-Date.now())/1000));
- const minutes = String(Math.floor(remaining/60)).padStart(2,"0");
- const seconds = String(remaining%60).padStart(2,"0");
-
- timerDisplay.textContent = minutes+":"+seconds;
-
- if(remaining <= 0) redirectToLogin();
+ timerDisplay.textContent = "ONLINE";
 }
 
 function showError(message){
@@ -415,7 +381,6 @@ async function createStoreSession(){
  }
 
  updateTimer();
- timerInterval = setInterval(updateTimer,1000);
 }
 
 async function verifySession(){
@@ -605,10 +570,6 @@ keyForm.addEventListener("submit",async function(event){
   verifyMessage.className = "verify-message success";
   verifyBtn.textContent = "VERIFIED";
 
-  /*
-   * The APK URL is opened only after successful server verification.
-   * A new tab is opened to avoid losing the Store page.
-   */
   const downloadWindow = window.open("about:blank","_blank");
 
   setTimeout(()=>{
