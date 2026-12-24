@@ -154,6 +154,20 @@ h1 span{
  color:white;font-weight:900;font-size:12px;letter-spacing:1px;
  background:linear-gradient(100deg,#287BFF,#219DEB);cursor:pointer
 }
+
+/* GET KEY BUTTON */
+.get-key-btn{
+ width:100%;height:45px;margin-top:10px;
+ display:flex;align-items:center;justify-content:center;
+ border:1px solid #46C8FF66;border-radius:12px;
+ color:#46C8FF;background:linear-gradient(100deg,#10294A,#102039);
+ text-decoration:none;font-weight:900;font-size:12px;
+ letter-spacing:1.2px;cursor:pointer;
+ box-shadow:0 5px 18px #287bff20;transition:.15s
+}
+.get-key-btn:active{transform:scale(.97)}
+.get-key-btn span{margin-right:7px;font-size:15px}
+
 .cancel-btn{
  width:100%;height:42px;margin-top:9px;border:1px solid var(--line);
  border-radius:12px;color:#BBD8F8;background:#0B1526;
@@ -243,9 +257,21 @@ h1 span{
     autocapitalize="characters"
     required
    >
+
    <button class="verify-btn" id="verifyBtn" type="submit">
     VERIFY & DOWNLOAD
    </button>
+
+   <!-- GET KEY LINK -->
+   <a
+    class="get-key-btn"
+    href="https://viroxsensipro.github.io/virox-continue-to-step/"
+    target="_blank"
+    rel="noopener noreferrer"
+   >
+    <span>🔑</span> GET KEY
+   </a>
+
    <button class="cancel-btn" id="cancelBtn" type="button">
     CANCEL
    </button>
